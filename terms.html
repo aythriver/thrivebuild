@@ -4,14 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Service | Thrivebuild</title>
-  <meta name="description" content="Terms of service for Thrivebuild CRM systems and consulting for solar and home energy companies.">
+  <meta name="description" content="Terms of service for Thrivebuild revenue systems: CRM, automations and consulting.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://thrivebuild.co/terms">
-  <meta name="theme-color" content="#C2410C">
+  <meta name="theme-color" content="#0B1B33">
 
   <!-- Favicons -->
-  <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
-  <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png">
 
   <!-- Structured Data (Schema.org Organization) -->
   <script type="application/ld+json">
@@ -20,7 +23,7 @@
     "@type": "Organization",
     "name": "Thrivebuild",
     "url": "https://thrivebuild.co",
-    "logo": "https://thrivebuild.co/assets/img/logo-mark.png",
+    "logo": "https://thrivebuild.co/assets/brand/favicon-512.png",
     "email": "sam@thrivebuild.co",
     "sameAs": [
       "https://www.linkedin.com/company/thrivebuild-co"
@@ -31,69 +34,41 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind Play CDN -->
+  <!-- Tailwind Play CDN, then the Thrivebuild theme (colours live in styles.css) -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              DEFAULT: '#C2410C',
-              hover: '#9A3412',
-              tint: '#FFF7ED',
-            },
-            ink: {
-              DEFAULT: '#0F172A',
-              light: '#1E293B',
-            },
-            body: '#475569',
-            line: '#E2E8F0',
-            surface: {
-              DEFAULT: '#FFFFFF',
-              alt: '#F8FAFC',
-              dark: '#0B132B',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="assets/styles.css">
+  <script src="/assets/brand.js"></script>
+  <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body class="bg-surface text-body font-sans antialiased min-h-screen flex flex-col">
 
   <!-- Accessible Skip Link -->
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand focus:text-white focus:rounded-md focus:shadow-lg">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand focus:text-ink focus:rounded-md focus:shadow-lg">
     Skip to main content
   </a>
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md transition-all duration-200 border-b border-line">
+  <header class="sticky top-0 z-50 bg-ink transition-all duration-200 border-b border-line-dark">
     <nav class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3" aria-label="Main Navigation">
       <a href="/" class="flex items-center shrink-0" aria-label="Thrivebuild">
-        <img src="assets/img/logo-horizontal-light.png" alt="Thrivebuild" class="h-7 sm:h-8 md:h-9 w-auto">
+        <img src="/assets/brand/logo-dark-bg.png" width="640" height="127" alt="Thrivebuild" class="h-7 sm:h-8 md:h-9 w-auto">
       </a>
 
-      <div class="hidden md:flex items-center gap-5 lg:gap-8 text-sm font-medium text-body whitespace-nowrap">
-        <a href="/#problem" class="hidden lg:inline hover:text-ink transition-colors">The Problem</a>
-        <a href="/pricing" class="hover:text-ink transition-colors">Pricing</a>
-        <a href="/#how-it-works" class="hidden lg:inline hover:text-ink transition-colors">How It Works</a>
-        <a href="/case-studies" class="hover:text-ink transition-colors">Case studies</a>
-        <a href="/blog" class="hover:text-ink transition-colors">Blog</a>
-        <a href="/#faq" class="hover:text-ink transition-colors">FAQ</a>
+      <div class="hidden md:flex items-center gap-5 lg:gap-8 text-sm font-medium text-soft whitespace-nowrap">
+        <a href="/#services" class="hidden lg:inline hover:text-white transition-colors">Services</a>
+        <a href="/pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="/#how-it-works" class="hidden lg:inline hover:text-white transition-colors">How It Works</a>
+        <a href="/case-studies" class="hover:text-white transition-colors">Case studies</a>
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <a href="/#faq" class="hover:text-white transition-colors">FAQ</a>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="/#book" class="inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs sm:text-sm font-semibold transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98] whitespace-nowrap">
-          Book a 20-Min Workflow Map
+        <a href="/#book" class="inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg bg-brand hover:bg-brand/85 text-ink text-xs sm:text-sm font-semibold transition-all duration-150 hover:shadow active:scale-[0.98] whitespace-nowrap">
+          <span class="sm:hidden">Book a call</span><span class="hidden sm:inline">Book a 20-Min Workflow Map</span>
         </a>
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-1.5 sm:p-2 rounded-lg text-body hover:text-ink hover:bg-surface-alt transition-colors focus-visible:outline-brand" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-1.5 sm:p-2 rounded-lg text-soft hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-brand" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg id="menu-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -104,15 +79,15 @@
       </div>
     </nav>
 
-    <div id="mobile-nav" class="hidden md:hidden fixed inset-x-0 top-20 bg-surface border-b border-line shadow-xl flex-col p-6 gap-4 z-40 transition-all duration-200">
-      <a href="/#problem" class="text-base font-medium text-ink hover:text-brand py-2 transition-colors">The Problem</a>
-      <a href="/pricing" class="text-base font-medium text-ink hover:text-brand py-2 transition-colors">Pricing</a>
-      <a href="/#how-it-works" class="text-base font-medium text-ink hover:text-brand py-2 transition-colors">How It Works</a>
-      <a href="/case-studies" class="text-base font-medium text-ink hover:text-brand py-2 transition-colors">Case studies</a>
-      <a href="/blog" class="text-base font-medium text-ink hover:text-brand py-2 transition-colors">Blog</a>
-      <a href="/#faq" class="text-base font-medium text-ink hover:text-brand py-2 transition-colors">FAQ</a>
-      <div class="pt-4 border-t border-line">
-        <a href="/#book" class="flex items-center justify-center w-full px-5 py-3 rounded-lg bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition-colors shadow-sm">
+    <div id="mobile-nav" class="hidden md:hidden fixed inset-x-0 top-20 bg-white/5 border-b border-line-dark shadow-xl flex-col p-6 gap-4 z-40 transition-all duration-200">
+      <a href="/#services" class="text-base font-medium text-white hover:text-brand py-2 transition-colors">Services</a>
+      <a href="/pricing" class="text-base font-medium text-white hover:text-brand py-2 transition-colors">Pricing</a>
+      <a href="/#how-it-works" class="text-base font-medium text-white hover:text-brand py-2 transition-colors">How It Works</a>
+      <a href="/case-studies" class="text-base font-medium text-white hover:text-brand py-2 transition-colors">Case studies</a>
+      <a href="/blog" class="text-base font-medium text-white hover:text-brand py-2 transition-colors">Blog</a>
+      <a href="/#faq" class="text-base font-medium text-white hover:text-brand py-2 transition-colors">FAQ</a>
+      <div class="pt-4 border-t border-line-dark">
+        <a href="/#book" class="flex items-center justify-center w-full px-5 py-3 rounded-lg bg-brand hover:bg-brand/85 text-ink text-sm font-semibold transition-colors">
           Book a 20-Min Workflow Map
         </a>
       </div>
@@ -129,7 +104,7 @@
       <div class="prose prose-slate max-w-none space-y-6 text-body leading-relaxed">
         <h2 class="text-xl font-bold text-ink pt-4 border-t border-line">Services</h2>
         <p>
-          Thrivebuild provides custom workflow design, setup, integration, and ongoing operational maintenance for solar and home energy companies. All implementation projects are governed by a written, fixed-price scope detailing deliverables, milestones, and timelines agreed upon prior to project kickoff.
+          Thrivebuild provides custom workflow design, setup, integration, and ongoing operational maintenance for businesses that run on leads. All implementation projects are governed by a written, fixed-price scope detailing deliverables, milestones, and timelines agreed upon prior to project kickoff.
         </p>
 
         <h2 class="text-xl font-bold text-ink pt-4 border-t border-line">Payment</h2>
@@ -157,54 +132,52 @@
           For any questions concerning these terms or your service agreement, please contact us by email:
         </p>
         <p>
-          <a href="mailto:sam@thrivebuild.co" data-config="CONTACT_EMAIL" class="text-brand font-semibold hover:underline">sam@thrivebuild.co</a>
+          <a href="mailto:sam@thrivebuild.co" data-config="CONTACT_EMAIL" class="text-brand-deep font-semibold hover:underline">sam@thrivebuild.co</a>
         </p>
       </div>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-surface border-t border-line py-12 text-body text-xs">
+  <footer class="bg-ink border-t border-line-dark py-12 text-soft text-xs">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 flex flex-col items-center text-center space-y-4">
       <!-- Logo -->
       <a href="/" class="inline-flex items-center" aria-label="Thrivebuild">
-        <img src="assets/img/logo-horizontal-light.png" alt="Thrivebuild" class="h-8 w-auto">
+        <img src="/assets/brand/logo-dark-bg.png" width="640" height="127" alt="Thrivebuild" class="h-8 w-auto">
       </a>
 
       <!-- Tagline -->
-      <p class="text-xs text-body max-w-md mx-auto">
-        Lead follow-up, job handoff and payment tracking for solar and home energy companies
+      <p class="text-xs text-soft max-w-md mx-auto">
+        Revenue systems for businesses that run on leads: CRM, automations and follow-up
       </p>
 
       <!-- Location line -->
-      <p data-config="FOOTER_LOCATION" class="text-xs text-body/80">
-        Remote · Serving solar and home energy companies in the US, Canada, UK and Australia
+      <p data-config="FOOTER_LOCATION" class="text-xs text-soft">
+        Remote · Working with teams in the US, UK, Canada and Australia
       </p>
 
       <!-- Pages -->
       <nav class="pt-2 space-y-3" aria-label="Pages">
-        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-ink">
-          <a href="/solar" class="hover:text-brand transition-colors">For Solar &amp; Home Energy</a>
-          <span class="text-slate-300" aria-hidden="true">·</span>
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-white">
           <a href="/pricing" class="hover:text-brand transition-colors">Pricing</a>
-          <span class="text-slate-300" aria-hidden="true">·</span>
+          <span class="text-soft" aria-hidden="true">·</span>
           <a href="/case-studies" class="hover:text-brand transition-colors">Case studies</a>
-          <span class="text-slate-300" aria-hidden="true">·</span>
+          <span class="text-soft" aria-hidden="true">·</span>
           <a href="/blog" class="hover:text-brand transition-colors">Blog</a>
-          <span class="text-slate-300" aria-hidden="true">·</span>
+          <span class="text-soft" aria-hidden="true">·</span>
           <a href="/about" class="hover:text-brand transition-colors">About</a>
         </div>
       </nav>
 
       <!-- Links row with dot separator -->
       <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
-        <a href="/privacy" class="hover:text-ink transition-colors">Privacy Policy</a>
-        <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="/terms" class="hover:text-ink transition-colors font-medium text-ink">Terms of Service</a>
-        <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="mailto:sam@thrivebuild.co" data-config="CONTACT_EMAIL" class="hover:text-ink transition-colors">Email Us</a>
-        <span class="text-slate-300" aria-hidden="true">·</span>
-        <a href="https://www.linkedin.com/company/thrivebuild-co" target="_blank" rel="noopener noreferrer" aria-label="Thrivebuild on LinkedIn" class="inline-flex items-center text-body hover:text-brand transition-colors">
+        <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span class="text-soft" aria-hidden="true">·</span>
+        <a href="/terms" class="hover:text-white transition-colors font-medium text-white">Terms of Service</a>
+        <span class="text-soft" aria-hidden="true">·</span>
+        <a href="mailto:sam@thrivebuild.co" data-config="CONTACT_EMAIL" class="hover:text-white transition-colors">Email Us</a>
+        <span class="text-soft" aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/company/thrivebuild-co" target="_blank" rel="noopener noreferrer" aria-label="Thrivebuild on LinkedIn" class="inline-flex items-center text-soft hover:text-brand transition-colors">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
           </svg>
@@ -212,13 +185,13 @@
       </div>
 
       <!-- Copyright -->
-      <p class="text-xs text-body/60 pt-2 border-t border-line/60 w-full max-w-md">
+      <p class="text-xs text-soft pt-2 border-t border-line-dark w-full max-w-md">
         © 2026 Thrivebuild. All rights reserved. Fixed-price builds.
       </p>
     </div>
   </footer>
 
-  <script src="assets/main.js"></script>
+  <script src="/assets/main.js"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

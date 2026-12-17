@@ -32,7 +32,7 @@ The owner of a solar or home energy company in the US or UK (solar, battery stor
 - Pick **one** search phrase per post (from `content/blog-topics.md`).
 - Put it in the title, the first paragraph and the meta description. Set it as `search_phrase` in the front matter so the build can check it. **[checked, warning]**
 - The H1 is the title, so it carries the phrase automatically.
-- Add at least 2 internal links to `/solar`, `/pricing`, `/case-studies` or another post (`/blog/<slug>`). **[checked, warning]** Every internal link must point to a page that exists. **[checked]**
+- Add at least 2 internal links to `/pricing`, `/case-studies` or another post (`/blog/<slug>`). **[checked, warning]** Every internal link must point to a page that exists. **[checked]**
 - Add 1 to 2 links to authoritative outside sources. **[checked, warning]**
 - Keep the meta description to 155 characters or fewer. **[checked]**
 

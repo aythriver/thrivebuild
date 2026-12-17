@@ -10,3 +10,8 @@
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[redirects]]
+  from = "/case-studies/ne-tiny-homes"
+  to = "/case-studies/modular-homes-manufacturer"
+  status = 301

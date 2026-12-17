@@ -7,3 +7,6 @@ node_modules/
 *.docx
 assets/img/netinyhomes-001.png
 assets/img/netinyhomes-monday-board.png
+
+# Source files for the rebrand. Only the copies in assets/brand are used.
+thrivebuild-rebrand-kit/
