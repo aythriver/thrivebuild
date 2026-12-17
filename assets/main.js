@@ -13,7 +13,7 @@ const CONFIG = {
   CALENDLY_URL: "https://calendly.com/samthriver/workflow",
   CONTACT_EMAIL: "sam@thrivebuild.co",
   FORM_URL: "#intake",
-  FOOTER_LOCATION: "Remote · Serving solar and home energy companies in the US, Canada, UK and Australia",
+  FOOTER_LOCATION: "Remote · Working with teams in the US, UK, Canada and Australia",
   LINKEDIN_URL: "https://www.linkedin.com/company/thrivebuild-co",
 };
 
@@ -211,7 +211,7 @@ function initCalendlyEmbed() {
   if (!widgetContainer) return;
 
   // Build full Calendly embed URL with clean display parameters
-  const embedUrl = `${CONFIG.CALENDLY_URL}?hide_gdpr_banner=1&primary_color=c2410c`;
+  const embedUrl = `${CONFIG.CALENDLY_URL}?hide_gdpr_banner=1&primary_color=008c7a&text_color=0b1b33`;
   widgetContainer.setAttribute("data-url", embedUrl);
 
   const fallbackLink = document.getElementById("fallback-booking-link");
@@ -543,7 +543,7 @@ function initCarousels() {
     const dots = slides.map((_, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.className = "h-2.5 rounded-full transition-all duration-200 bg-slate-600 w-2.5";
+      dot.className = "h-2.5 rounded-full transition-all duration-200 bg-line-dark w-2.5";
       dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
       dot.addEventListener("click", () => goTo(i));
       dotsWrap && dotsWrap.appendChild(dot);
@@ -568,7 +568,7 @@ function initCarousels() {
       dots.forEach((dot, d) => {
         dot.classList.toggle("bg-brand", d === i);
         dot.classList.toggle("w-6", d === i);
-        dot.classList.toggle("bg-slate-600", d !== i);
+        dot.classList.toggle("bg-line-dark", d !== i);
         dot.classList.toggle("w-2.5", d !== i);
         dot.setAttribute("aria-current", d === i ? "true" : "false");
       });

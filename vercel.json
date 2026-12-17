@@ -2,6 +2,13 @@
   "buildCommand": "node scripts/build-blog.js",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/case-studies/ne-tiny-homes",
+      "destination": "/case-studies/modular-homes-manufacturer",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

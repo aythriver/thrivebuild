@@ -1,16 +1,19 @@
-# Thrivebuild.co - CRM Systems for Solar and Home Energy Companies
+# Thrivebuild.co - Revenue Systems
 
-Marketing website for Thrivebuild, which builds lead follow-up, job handoff and payment tracking systems for solar and home energy companies (solar, battery storage, EV chargers). The message: more signed installs from the leads they already have. Visitors arriving from LinkedIn and cold outreach are turned into booked 20-minute "Workflow Map" calls.
+Marketing website for Thrivebuild, founded by Sam Adebayo, Revenue Systems Architect. Thrivebuild designs revenue systems: the CRM, automations and follow-up that make sure every lead is answered, every deal is tracked and nothing slips through. The message: stop losing money between the ad click and the closed deal. Visitors are turned into booked 20-minute "Workflow Map" calls.
 
-## Offer
+## Services
 
-Two ways to work with us: **Fix & Connect** (fix the CRM you already have, from $500) and **Full System** (built end to end, from $1,500 setup). Full systems come in three tiers (see `pricing.html`):
+- **Lead Response System:** fast first reply, booking link, automatic follow-up, every lead in one list.
+- **CRM Build or Rebuild:** a pipeline the team actually uses (monday.com or GoHighLevel).
+- **Automations and Integrations:** forms, ads, inbox, e-signature, accounting and CRM connected (Make.com).
+- **Monthly Systems Partner:** ongoing improvements and support.
 
-| Tier | Tagline | Price |
-| :--- | :--- | :--- |
-| Lead Recovery Engine | Stop losing new leads to faster installers | $1,500 setup + $297 / month |
-| Close and Collect System | Sign more, get paid faster | $3,000 setup + $297 / month |
-| Install Growth Partner | We run and improve the whole system with you, month by month | $5,500 setup + $397 / month |
+Public pricing is one line: "Projects start from $1,500. Monthly support available."
+
+## Hidden pages
+
+`solar.html`, `remodelers.html` and the three `*-for-remodelers.html` pages are kept but hidden: noindex, not in the navigation and not in the sitemap.
 
 Zero build step required. Deploy instantly by dragging this folder onto Netlify.
 
@@ -18,10 +21,12 @@ Zero build step required. Deploy instantly by dragging this folder onto Netlify.
 
 ## File Structure & What Each File Does
 
-- `index.html`: All page copy, markup, Tailwind configuration, and the 10 conversion sections live here. This is the only file you normally edit.
-- `assets/styles.css`: CSS custom property tokens (`:root`), accessible focus rings, ambient glow utilities, and accordion animation rules.
+- `index.html`: Homepage copy and markup.
+- `assets/styles.css`: The brand palette and fonts (`:root`), focus rings, and accordion animation rules.
+- `assets/brand.js`: Tailwind theme. Maps class names such as `bg-ink` and `text-brand-deep` to the variables in `styles.css`.
+- `assets/brand/`: Logo, ribbon symbol, favicons and the share image.
 - `assets/main.js`: Mobile drawer navigation, single-open FAQ accordion enhancement, and Calendly embed manager with fallback handling.
-- `assets/img/`: Inline and standalone vector SVG mocks for the 16:10 pipeline preview and three 4:3 proof diagrams.
+- `assets/img/`: Case study demo boards and older proof images.
 - `netlify.toml`: Netlify deployment configuration and production security headers.
 
 ---
@@ -37,7 +42,7 @@ Search for `[` or `EXAMPLE COPY` in `index.html` to find every customizable slot
 | *(Active)* | `assets/main.js` (`CONFIG.CONTACT_EMAIL`) | Contact email connected to `sam@thrivebuild.co`. |
 | *(Active)* | `index.html` line 976 | LinkedIn profile connected to `https://www.linkedin.com/in/sam-adebayo`. |
 | *(Active)* | `index.html` proof section | Client case studies and testimonial. |
-| *(Active)* | `assets/main.js` (`CONFIG.FOOTER_LOCATION`) | Location set to `Remote · Serving solar and home energy companies in the US, Canada, UK and Australia`. |
+| *(Active)* | `assets/main.js` (`CONFIG.FOOTER_LOCATION`) | Location set to `Remote · Working with teams in the US, UK, Canada and Australia`. |
 | *(Active)* | `assets/main.js` (`CONFIG.LINKEDIN_URL`) | Company LinkedIn connected to `https://www.linkedin.com/company/thrivebuild-co`. |
 
 ---
@@ -52,7 +57,7 @@ const CONFIG = {
   CALENDLY_URL: "https://calendly.com/samthriver/workflow",
   CONTACT_EMAIL: "sam@thrivebuild.co",
   FORM_URL: "#intake",
-  FOOTER_LOCATION: "Remote · Serving solar and home energy companies in the US, Canada, UK and Australia",
+  FOOTER_LOCATION: "Remote · Working with teams in the US, UK, Canada and Australia",
   LINKEDIN_URL: "https://www.linkedin.com/company/thrivebuild-co",
 };
 ```
@@ -63,27 +68,24 @@ const CONFIG = {
 
 ---
 
-## How to Change Colors & Palette
+## Colours and fonts
 
-All brand colors, backgrounds, borders, and focus rings are defined in `assets/styles.css` under `:root`.
+All brand colours are set once, in `:root` at the top of `assets/styles.css`, as `R G B` values:
 
-To swap from the default Trade-Native Burnt Orange to another palette:
+| Variable | Hex | Use |
+| :--- | :--- | :--- |
+| `--navy` | `#0B1B33` | Dark sections, main text on light |
+| `--teal` | `#00C2A8` | Buttons (with navy text), highlights, icons on navy |
+| `--teal-deep` | `#008C7A` | Teal text and links on light |
+| `--ice` | `#E8F6F4` | Light tint for pills, icons and cards |
+| `--off-white` | `#F4F7FA` | Alternate section background |
+| `--slate` | `#64748B` | Secondary text and borders on light |
+| `--slate-soft` | `#B7C3D4` | Secondary text on navy |
+| `--navy-line` | `#2A3C5A` | Borders on navy |
 
-```css
-/* In assets/styles.css */
-:root {
-  --ink: #0F172A;          /* Headings, dark band background */
-  --body: #475569;         /* Body copy */
-  --line: #E2E8F0;         /* Borders and dividers */
-  --surface: #FFFFFF;      /* Card and page background */
-  --surface-alt: #F8FAFC;  /* Alternating section bands */
-  --brand: #C2410C;        /* Main CTA accent color */
-  --brand-hover: #9A3412;  /* Button hover color */
-  --brand-tint: #FFF7ED;   /* Pill badge background */
-}
-```
+Some places cannot read CSS variables, so update these by hand if the palette changes: the `theme-color` meta tags, the Calendly colours in `assets/main.js` and the pages, and the SVG demo boards.
 
-If you change `--brand`, also update the color alias in the `<script>` block in `index.html` under `tailwind.config`.
+Headings use Plus Jakarta Sans (700 to 800). Body text uses Inter (400 to 600). Both load from Google Fonts.
 
 ---
 
@@ -126,7 +128,7 @@ If you later want an instant 99+ Lighthouse performance score:
    ```bash
    npx -y tailwindcss -i assets/styles.css -o assets/dist.css --minify
    ```
-2. In `index.html`, remove `<script src="https://cdn.tailwindcss.com"></script>` and the inline `tailwind.config` block.
+2. In `index.html`, remove `<script src="https://cdn.tailwindcss.com"></script>` and `<script src="/assets/brand.js"></script>` (move its theme into a Tailwind config first).
 3. Update the stylesheet link to point to `<link rel="stylesheet" href="assets/dist.css">`.
 
 ## Blog

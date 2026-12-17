@@ -25,12 +25,12 @@ const ROOT = path.resolve(__dirname, "..");
 const POSTS_DIR = path.join(ROOT, "content", "posts");
 const OUT_DIR = path.join(ROOT, "blog");
 const SITE = "https://thrivebuild.co";
-const THUMB = `${SITE}/assets/img/thrivebuild-featured-thumbnail.png`;
+const THUMB = `${SITE}/assets/brand/og-image.png`;
 const AUTHOR_LINE = "Sam Adebayo, Founder of Thrivebuild";
 const REQUIRED = ["title", "description", "date", "slug", "tags", "author", "reading_time"];
 // Roofing as a trade is off-message; "roof" itself is fine (site surveys look at roofs)
 const BANNED = /\b(roofing|roofers?|remodel\w*|kitchens?)\b/i;
-const INTERNAL_TARGETS = /^\/(solar|pricing|case-studies|blog\/[a-z0-9-]+)\/?(#.*)?$/;
+const INTERNAL_TARGETS = /^\/(pricing|case-studies|blog\/[a-z0-9-]+)\/?(#.*)?$/;
 
 const errors = [];
 const warnings = [];
@@ -181,7 +181,7 @@ function loadPosts() {
     const links = [...fm.body.matchAll(/\]\(([^)\s]+)\)/g)].map((x) => x[1]);
     const internal = links.filter((u) => INTERNAL_TARGETS.test(u));
     const external = links.filter((u) => /^https?:\/\//.test(u) && !u.startsWith(SITE));
-    if (internal.length < 2) warnings.push(`${rel}: ${internal.length} internal links to /solar, /pricing, /case-studies or a post (need at least 2)`);
+    if (internal.length < 2) warnings.push(`${rel}: ${internal.length} internal links to /pricing, /case-studies or a post (need at least 2)`);
     if (external.length < 1 || external.length > 2) warnings.push(`${rel}: ${external.length} outside links (BLOG-RULES: 1 to 2)`);
     for (const u of links.filter((x) => x.startsWith("/"))) {
       const target = u.split("#")[0].replace(/\/$/, "") || "/";
@@ -231,7 +231,7 @@ function head({ title, description, url, type, jsonld, published }) {
   <meta name="author" content="Sam Adebayo">
   <link rel="canonical" href="${url}">
   <link rel="alternate" type="application/rss+xml" title="Thrivebuild blog" href="${SITE}/blog/rss.xml">
-  <meta name="theme-color" content="#C2410C">
+  <meta name="theme-color" content="#0B1B33">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="${type}">
@@ -240,8 +240,8 @@ function head({ title, description, url, type, jsonld, published }) {
   <meta property="og:description" content="${escHtml(description)}">
   <meta property="og:image" content="${THUMB}">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Thrivebuild: more signed installs from the leads you already have.">${published ? `
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thrivebuild logo on a navy background">${published ? `
   <meta property="article:published_time" content="${published}">
   <meta property="article:author" content="Sam Adebayo">` : ""}
 
@@ -253,8 +253,11 @@ function head({ title, description, url, type, jsonld, published }) {
   <meta name="twitter:image" content="${THUMB}">
 
   <!-- Favicons -->
-  <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
-  <link rel="apple-touch-icon" href="/assets/img/logo-mark.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/brand/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/brand/favicon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon-180.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -266,21 +269,21 @@ ${CHROME.headAssets}
 `;
 }
 
-const tagPills = (tags, dark) => tags.map((t) => `<span class="inline-flex px-2.5 py-1 rounded-full ${dark ? "bg-orange-500/15 text-orange-300" : "bg-brand-tint border border-orange-200 text-brand"} text-[11px] font-semibold tracking-wide uppercase">${escHtml(t)}</span>`).join(" ");
+const tagPills = (tags, dark) => tags.map((t) => `<span class="inline-flex px-2.5 py-1 rounded-full ${dark ? "bg-brand/15 text-brand" : "bg-ice border border-brand/40 text-brand-deep"} text-[11px] font-semibold tracking-wide uppercase">${escHtml(t)}</span>`).join(" ");
 
 function postCard(p) {
   return `
-          <article class="group rounded-2xl border border-line bg-surface p-6 shadow-sm hover:shadow-md hover:border-orange-200 transition-all flex flex-col">
+          <article class="group rounded-2xl border border-line bg-surface p-6 shadow-sm hover:shadow-md hover:border-brand/40 transition-all flex flex-col">
             <div class="flex flex-wrap gap-2 mb-4">${tagPills(p.tags)}</div>
             <h3 class="text-lg font-bold text-ink leading-snug mb-2">
-              <a href="/blog/${p.slug}" class="hover:text-brand transition-colors">${escHtml(p.title)}</a>
+              <a href="/blog/${p.slug}" class="hover:text-brand-deep transition-colors">${escHtml(p.title)}</a>
             </h3>
             <p class="text-sm text-body leading-relaxed mb-5">${escHtml(p.description)}</p>
             <p class="mt-auto text-xs text-body"><time datetime="${p.date}">${niceDate(p.date)}</time> · ${escHtml(p.reading_time)}</p>
           </article>`;
 }
 
-const ORG = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Thrivebuild", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/assets/img/logo-mark.png` } };
+const ORG = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Thrivebuild", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/assets/brand/favicon-512.png` } };
 const PERSON = { "@type": "Person", "@id": `${SITE}/about#sam`, name: "Sam Adebayo", jobTitle: "Founder of Thrivebuild", url: `${SITE}/about` };
 
 // ---------------------------------------------------------------------------
@@ -318,12 +321,12 @@ function renderPost(p, all) {
   return head({ title: `${p.title} | Thrivebuild`, description: p.description, url, type: "article", jsonld, published: p.date }) + CHROME.header + `
   <main id="main">
 
-    <article class="pt-8 pb-12 md:pt-10 md:pb-16 bg-radial-glow" aria-labelledby="post-title">
+    <article class="pt-8 pb-12 md:pt-10 md:pb-16" aria-labelledby="post-title">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
         <nav aria-label="Breadcrumb" class="mb-8">
           <ol class="flex flex-wrap items-center gap-2 text-sm text-body">
-            <li><a href="/blog" class="hover:text-brand font-medium">Blog</a></li>
-            <li aria-hidden="true" class="text-slate-300">›</li>
+            <li><a href="/blog" class="hover:text-brand-deep font-medium">Blog</a></li>
+            <li aria-hidden="true" class="text-soft">›</li>
             <li aria-current="page" class="text-ink font-medium">${escHtml(p.title)}</li>
           </ol>
         </nav>
@@ -333,10 +336,10 @@ function renderPost(p, all) {
           <h1 id="post-title" class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink tracking-tight leading-[1.15] mb-5" style="text-wrap: balance;">${escHtml(p.title)}</h1>
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-body">
             <time datetime="${p.date}">${niceDate(p.date)}</time>
-            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="text-soft" aria-hidden="true">·</span>
             <span>${escHtml(p.reading_time)}</span>
           </p>
-          <p class="mt-3 text-sm text-body">By <a href="/about" class="font-semibold text-ink hover:text-brand">${AUTHOR_LINE}</a></p>
+          <p class="mt-3 text-sm text-body">By <a href="/about" class="font-semibold text-ink hover:text-brand-deep">${AUTHOR_LINE}</a></p>
         </div>
 
         <div class="post-body">
@@ -344,11 +347,11 @@ ${p.html.split("\n").map((l) => `          ${l}`).join("\n")}
         </div>
 
         <!-- End-of-post CTA -->
-        <aside class="mt-14 rounded-2xl bg-surface-dark text-white p-7 sm:p-10 relative overflow-hidden bg-radial-dark-glow" aria-labelledby="post-cta-heading">
+        <aside class="mt-14 rounded-2xl bg-ink text-white p-7 sm:p-10 relative overflow-hidden" aria-labelledby="post-cta-heading">
           <h2 id="post-cta-heading" class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Want to see where your deals are leaking?</h2>
-          <p class="text-base text-slate-300 leading-relaxed mb-6 max-w-xl">Book a free 20-minute Workflow Map call. We look at how your leads, quotes and installs move today and show you where deals get lost.</p>
+          <p class="text-base text-soft leading-relaxed mb-6 max-w-xl">Book a free 20-minute Workflow Map call. We look at how your leads, follow-ups and deals move today and show you where deals get lost.</p>
           <a href="#book"
-            class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-brand hover:bg-brand-hover text-white text-base font-semibold transition-all shadow-md hover:shadow-lg active:scale-[0.98]">
+            class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-brand hover:bg-brand/85 text-ink text-base font-semibold transition-all shadow-md hover:shadow-lg active:scale-[0.98]">
             Book a 20-Min Workflow Map
           </a>
         </aside>
@@ -370,7 +373,7 @@ ${CHROME.book}
 
 function renderIndex(posts) {
   const url = `${SITE}/blog`;
-  const desc = "Practical guides for owners of solar and home energy companies: faster lead follow-up, cleaner handoffs and getting paid on every install.";
+  const desc = "Practical guides for businesses that run on leads: faster replies, steadier follow-up and a pipeline you can trust.";
   const jsonld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -389,28 +392,28 @@ function renderIndex(posts) {
           <article class="py-8 first:pt-0 border-b border-line last:border-0">
             <p class="text-sm text-body mb-2"><time datetime="${p.date}">${niceDate(p.date)}</time> · ${escHtml(p.reading_time)}</p>
             <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight leading-snug mb-3">
-              <a href="/blog/${p.slug}" class="hover:text-brand transition-colors">${escHtml(p.title)}</a>
+              <a href="/blog/${p.slug}" class="hover:text-brand-deep transition-colors">${escHtml(p.title)}</a>
             </h2>
             <p class="text-base text-body leading-relaxed mb-4">${escHtml(p.description)}</p>
             <div class="flex flex-wrap items-center gap-2">${tagPills(p.tags)}
-              <a href="/blog/${p.slug}" class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover">Read post <span aria-hidden="true">→</span></a>
+              <a href="/blog/${p.slug}" class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:text-ink">Read post <span aria-hidden="true">→</span></a>
             </div>
           </article>`).join("");
   return head({ title: "Blog | Thrivebuild", description: desc, url, type: "website", jsonld }) + CHROME.header + `
   <main id="main">
 
-    <section class="relative overflow-hidden bg-radial-glow py-16 md:py-20" aria-labelledby="blog-heading">
+    <section class="bg-ink text-white relative overflow-hidden py-16 md:py-20" aria-labelledby="blog-heading">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
-        <p class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-tint border border-orange-200 text-xs sm:text-[13px] font-semibold text-brand tracking-wide mb-6">Blog</p>
-        <h1 id="blog-heading" class="text-3xl sm:text-4xl lg:text-[48px] font-bold text-ink tracking-tight leading-[1.1] mb-5" style="text-wrap: balance;">
-          Notes for solar and home energy company owners.
+        <p class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/5 border border-brand/40 text-xs sm:text-[13px] font-semibold text-brand tracking-wide mb-6">Blog</p>
+        <h1 id="blog-heading" class="text-3xl sm:text-4xl lg:text-[48px] font-bold text-white tracking-tight leading-[1.1] mb-5" style="text-wrap: balance;">
+          Notes on turning more leads into <span class="text-brand">closed deals.</span>
         </h1>
-        <p class="text-base sm:text-lg text-body leading-relaxed">${desc.replace("Practical guides for owners of solar and home energy companies: ", "Practical guides on ")}</p>
-        <p class="mt-4 text-sm"><a href="/blog/rss.xml" class="font-semibold text-brand hover:text-brand-hover">RSS feed</a></p>
+        <p class="text-base sm:text-lg text-soft leading-relaxed">${desc}</p>
+        <p class="mt-4 text-sm"><a href="/blog/rss.xml" class="font-semibold text-brand hover:text-white">RSS feed</a></p>
       </div>
     </section>
 
-    <section class="pb-16 md:pb-24 bg-surface" aria-label="All posts">
+    <section class="py-12 md:py-16 bg-surface" aria-label="All posts">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">${posts.length ? list : `
         <p class="text-base text-body">No posts yet.</p>`}
       </div>
@@ -431,10 +434,10 @@ function renderLatest(posts) {
       <div class="max-w-6xl mx-auto px-5 sm:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
-            <p class="text-xs font-semibold text-brand tracking-wider uppercase mb-2">Blog</p>
+            <p class="text-xs font-semibold text-brand-deep tracking-widest uppercase mb-2">Blog</p>
             <h2 id="blog-latest-heading" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">Latest from the blog</h2>
           </div>
-          <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover">All posts <span aria-hidden="true">→</span></a>
+          <a href="/blog" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:text-ink">All posts <span aria-hidden="true">→</span></a>
         </div>
         <div class="grid md:grid-cols-3 gap-6">${latest.map(postCard).join("")}
         </div>
@@ -459,7 +462,7 @@ ${p.tags.map((t) => `      <category>${escXml(t)}</category>`).join("\n")}
   <channel>
     <title>Thrivebuild blog</title>
     <link>${SITE}/blog</link>
-    <description>Practical guides for owners of solar and home energy companies.</description>
+    <description>Practical guides for businesses that run on leads.</description>
     <language>en</language>
     <atom:link href="${SITE}/blog/rss.xml" rel="self" type="application/rss+xml"/>${posts.length ? `
     <lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>` : ""}${items}

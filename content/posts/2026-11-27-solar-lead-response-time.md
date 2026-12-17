@@ -64,7 +64,7 @@ An automatic first message buys you time, as long as it is helpful. A good one:
 
 It should never pretend to be a person typing live. Homeowners can tell, and it costs you trust at the very first step.
 
-If you use GoHighLevel, this is a standard workflow: the form submission triggers a text and an email, and the lead lands in your pipeline with a task for the rep. In monday.com you can do the same with a form, an automation that assigns the lead and a notification to the rep. Our [solar page](/solar) shows the kind of setup we build for solar and home energy teams.
+If you use GoHighLevel, this is a standard workflow: the form submission triggers a text and an email, and the lead lands in your pipeline with a task for the rep. In monday.com you can do the same with a form, an automation that assigns the lead and a notification to the rep. Our [solar sales CRM case study](/case-studies/us-solar-sales-company) shows the kind of setup we build.
 
 ## Cover missed calls, too
 
@@ -100,6 +100,6 @@ If you do nothing else, do these four things:
 3. Turn on missed-call text-back on your main business number.
 4. Add a "first reply" timestamp to your CRM and look at it next Monday.
 
-None of this needs new software. Most teams can do it with the CRM they already have. If you are not sure where your setup is losing leads, our [plans and prices](/pricing) page shows what a fix looks like, and our [case studies](/case-studies) show the kind of systems we run for real client businesses.
+None of this needs new software. Most teams can do it with the CRM they already have. If you are not sure where your setup is losing leads, our [pricing page](/pricing) shows where projects start, and our [case studies](/case-studies) show the kind of systems we run for real client businesses.
 
 Fast, useful replies will not close every deal. They do make sure you are in the conversation when the homeowner decides.
