@@ -209,12 +209,16 @@ body.nav-open {
   .cs-marquee .cs-card { scroll-snap-align: start; }
 }
 
+/* Elements hidden with the hidden attribute stay hidden, even with a flex class */
+[hidden] { display: none !important; }
+
 /* Blog post body: readable line length and styled Markdown output */
-.post-body { max-width: 59ch; color: rgb(var(--navy)); font-size: 1.0625rem; line-height: 1.75; }
+.post-body { max-width: 720px; overflow-wrap: break-word; color: rgb(var(--navy)); font-size: 1.0625rem; line-height: 1.75; }
 .post-body > * + * { margin-top: 1.25em; }
 .post-body h2 { margin-top: 2.2em; font-size: 1.5rem; line-height: 1.3; font-weight: 700; color: rgb(var(--navy)); letter-spacing: -0.01em; scroll-margin-top: 6rem; }
 .post-body h3 { margin-top: 1.8em; font-size: 1.2rem; line-height: 1.4; font-weight: 700; color: rgb(var(--navy)); scroll-margin-top: 6rem; }
-.post-body h2 + *, .post-body h3 + * { margin-top: 0.6em; }
+.post-body h4 { margin-top: 1.6em; font-size: 1.0625rem; line-height: 1.5; font-weight: 700; color: rgb(var(--navy)); scroll-margin-top: 6rem; }
+.post-body h2 + *, .post-body h3 + *, .post-body h4 + * { margin-top: 0.6em; }
 .post-body a { color: rgb(var(--teal-deep)); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .post-body a:hover { color: rgb(var(--navy)); }
 .post-body strong { color: rgb(var(--navy)); font-weight: 600; }
@@ -222,10 +226,14 @@ body.nav-open {
 .post-body ul { list-style: disc; }
 .post-body ol { list-style: decimal; }
 .post-body li + li { margin-top: 0.45em; }
+.post-body li > p, .post-body li > ul, .post-body li > ol, .post-body li > pre { margin-top: 0.45em; }
 .post-body li::marker { color: rgb(var(--teal-deep)); }
 .post-body blockquote { border-left: 3px solid rgb(var(--teal)); background: rgb(var(--ice)); padding: 0.9em 1.2em; border-radius: 0 10px 10px 0; color: rgb(var(--navy)); }
 .post-body blockquote p + p { margin-top: 0.6em; }
 .post-body code { font-size: 0.9em; background: rgb(var(--off-white)); border-radius: 4px; padding: 0.1em 0.35em; }
+.post-body pre { overflow-x: auto; background: rgb(var(--navy)); color: #fff; border-radius: 12px; padding: 1.1em 1.25em; font-size: 0.9rem; line-height: 1.6; }
+.post-body pre code { font-size: inherit; background: none; padding: 0; }
+.post-body img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .post-body hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
 .post-body .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
 .post-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }

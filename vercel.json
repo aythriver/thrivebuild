@@ -7,6 +7,11 @@
       "source": "/case-studies/ne-tiny-homes",
       "destination": "/case-studies/modular-homes-manufacturer",
       "permanent": true
+    },
+    {
+      "source": "/content/:path*",
+      "destination": "/blog",
+      "permanent": false
     }
   ],
   "headers": [
