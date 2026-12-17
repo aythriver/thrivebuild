@@ -1,91 +1,89 @@
 # Blog topic backlog
 
-60 topics for owners of US and UK solar and home energy companies (solar, battery storage, EV chargers).
+Topics for owners of small and mid-size businesses that run on leads, especially those running paid ads.
 
-Format: `- [status] Working title | target search phrase | one-line angle`
+Format: `- [status] Title | main keyword | one-line angle`
 
-Write from the top of each theme down. When a post is published, change `[ ]` to `[x]`. Follow `content/BLOG-RULES.md` for every post.
+- The section heading is the post's `category`. Copy it exactly.
+- The main keyword goes first in `keywords`, and every title already contains it.
+- Each week, take the top unticked topic from a different section than the last post, so the categories rotate.
+- Topics marked `(solar)` use solar as the worked example. Leave a few weeks between them.
+- When a post is published, change `[ ]` to `[x]`.
+- The keywords are ideas, not researched search volumes. Check demand before relying on one.
 
-## Speed to lead
+Follow `content/BLOG-RULES.md` for every post and `content/blog/README.md` for the format.
 
-- [x] How fast should a solar company respond to a new lead? | solar lead response time | Homeowners ask several installers at once, so the first useful reply sets the terms of the whole sale.
-- [ ] Missed-call text-back for solar installers: set it up in an afternoon | missed call text back for solar | Every unanswered call is a homeowner dialling the next installer on the list.
-- [ ] What to say in the first text to a new solar lead | first text to solar lead | A short template that gets a reply without sounding like a robot.
-- [ ] After-hours solar enquiries: who answers at 9pm? | after hours solar leads | Evening and weekend enquiries are normal for homeowners, so plan for them.
-- [ ] Routing solar leads to the right rep automatically | solar lead routing | Round robin, territory or skill: pick one rule and let the CRM apply it.
-- [ ] Speed to lead for battery storage enquiries | battery storage lead follow up | Battery buyers often already have solar, so the conversation and the questions differ.
-- [ ] EV charger leads: why they go cold faster than you think | ev charger installer leads | Charger jobs are smaller and quicker decisions, so slow replies lose them fast.
-- [ ] How to measure your real lead response time | measure lead response time | You can't fix what you don't track: one CRM field and one weekly report.
+## Lead response
 
-## Follow-up and quotes that go quiet
+- [x] Solar lead response time: how fast should you reply? | solar lead response time | (solar) The first useful reply sets the terms of the whole sale.
+- [ ] Why your Facebook ad leads go cold before you call | Facebook ad leads | They were scrolling, not searching, so interest fades quickly and the first reply has to remind them why they asked.
+- [ ] Speed to lead: how to set a target your team can hit | speed to lead | One target for working hours, one for evenings, and a named owner for each.
+- [ ] Missed call text back: set it up in an afternoon | missed call text back | An unanswered call is someone about to ring the next company.
+- [ ] What to say in the first text message to a new lead | first text message to a new lead | Answer, ask one question and offer a time, without sounding like a robot.
+- [ ] After hours leads: who replies at 9pm? | after hours leads | Plan what happens in the evening so the morning doesn't start behind.
+- [ ] Lead routing rules: who should get the next lead? | lead routing rules | Round robin, territory or skill: pick one rule and let the CRM apply it.
+- [ ] How to measure lead response time in your CRM | measure lead response time | Two timestamps and one weekly report are enough to start.
+- [ ] How to qualify leads quickly without a long form | qualify leads | Ask the two questions that change what you do next, and save the rest for the call.
+- [ ] Google Ads leads: what should happen after the form | Google Ads leads | Follow one enquiry from the click to the calendar and note every delay.
+- [ ] WhatsApp leads: how to keep them out of one phone | WhatsApp leads | Conversations should belong to the business, not to whoever picked up.
+- [ ] Are they bad leads or slow replies? How to tell | bad leads | Check response times and contact attempts before you blame the ads.
 
-- [ ] Why solar quotes go quiet (and what to send next) | solar quote follow up | Silence usually means confusion or comparison, not a firm no.
-- [ ] A 14-day follow-up plan for solar proposals | solar proposal follow up sequence | A simple mix of texts, emails and calls that keeps you present without nagging.
-- [ ] How to follow up after a solar consultation without being pushy | follow up after solar consultation | Lead with something useful each time, never just "checking in".
-- [ ] Reviving old solar leads from last year | reactivate old solar leads | Last year's no can be this year's yes when bills, tariffs or incentives change.
-- [ ] The breakup text that brings back silent solar leads | breakup text solar leads | Giving the homeowner an easy way to say no often gets a reply.
-- [ ] Automating quote reminders in your CRM | automated quote reminders | Let the system remember the follow-ups so reps can focus on conversations.
-- [ ] Handling "we're getting other quotes" | solar competing quotes objection | Help the homeowner compare quotes fairly instead of dropping your price.
-- [ ] When to stop following up on a solar lead | when to stop following up | A clear end point keeps your pipeline honest and your reps focused.
+## CRM
 
-## Site survey to signed contract
+- [ ] CRM pipeline stages that match how you really sell | CRM pipeline stages | A stage should change when the buyer does something, not when a rep feels hopeful.
+- [ ] Why your team won't use the CRM, and what to fix | team won't use the CRM | It usually asks for too much and gives too little back.
+- [ ] CRM rebuild or new CRM? How to decide | CRM rebuild | Often the tool is fine and the setup is the problem.
+- [ ] monday.com CRM setup: what to build first | monday.com CRM setup | Start with one pipeline, clear owners and a next step on every deal.
+- [ ] GoHighLevel setup: what to turn on first | GoHighLevel setup | Lead capture, instant replies and booking before anything clever.
+- [ ] monday.com vs GoHighLevel: which one fits you? | monday.com vs GoHighLevel | One is stronger at running work, the other at chasing leads, and some businesses use both.
+- [ ] CRM data cleanup: a simple plan for messy records | CRM data cleanup | Fix duplicates, owners and dead deals in that order.
+- [ ] Which CRM fields do you actually need? | CRM fields | If nobody acts on a field, remove it.
+- [ ] Moving from spreadsheets to a CRM without losing deals | spreadsheets to a CRM | Move open deals first and leave the history for later.
+- [ ] How to track lead source from the ad to the sale | track lead source | Capture it once at the form and carry it all the way to paid.
+- [ ] CRM permissions: who should see and edit what? | CRM permissions | Protect the data without slowing anyone down.
+- [ ] Solar CRM setup: from first call to final payment | solar CRM setup | (solar) One view of survey, proposal, funding and install status.
 
-- [ ] Cutting no-shows for solar site surveys | solar site survey no shows | Confirmations, reminders and a reason to keep the appointment.
-- [ ] What to send homeowners before a site survey | solar site survey checklist for homeowners | Prepared homeowners mean faster, more accurate surveys.
-- [ ] From site survey to proposal: how long is too long? | solar proposal turnaround time | Every day between survey and proposal gives a competitor room.
-- [ ] Remote site surveys: when they work for solar | remote solar site survey | Satellite and photo surveys can speed things up if you know their limits.
-- [ ] A clean handoff from surveyor to designer | solar survey to design handoff | Missing photos and notes cause redesigns and delays later.
-- [ ] Getting e-signatures on solar contracts faster | solar contract e signature | Remove the friction between "yes" and a signed agreement.
-- [ ] Change orders after signing: keep the deal on track | solar change order process | Panel swaps and battery add-ons need a clear, tracked process.
-- [ ] The documents to collect before install day | solar pre install documents | One checklist so install day never stalls on paperwork.
+## Automation
 
-## Permits, interconnection and PTO tracking
+- [ ] Sales automation: what to automate first | sales automation | Start with the step people forget most often, not the most impressive one.
+- [ ] What should you not automate in sales? | automate in sales | Pricing talks, complaints and anything that needs judgement stay with a person.
+- [ ] Make.com automation ideas for a small sales team | Make.com automation | A short list that removes retyping between forms, inbox and CRM.
+- [ ] Facebook lead ads to CRM: how the connection works | Facebook lead ads to CRM | What to map, what to test and what to do when it breaks.
+- [ ] Automated appointment reminders that cut no-shows | automated appointment reminders | Confirm, remind and give an easy way to move the time.
+- [ ] Round robin lead assignment: how to set it up fairly | round robin lead assignment | Cover days off, limits and leads nobody accepts.
+- [ ] How to connect GoHighLevel and monday.com | connect GoHighLevel and monday.com | Decide which tool owns each piece of data before you link them.
+- [ ] Why automations break, and how to notice first | automations break | Add error alerts and one owner, so a silent failure never lasts a week.
+- [ ] Sales handoff automation: from signed to started | sales handoff automation | Create the job, the tasks and the welcome message from the deal you already have.
+- [ ] E-signature and CRM: what should happen on signing | e-signature and CRM | The stage, the invoice and the handoff can all start from the same event.
+- [ ] How to document your automations in one page | document your automations | List the trigger, the result, the owner and how to switch it off.
+- [ ] Solar permit tracking with automatic alerts | solar permit tracking | (solar) Flag an application that has not moved instead of chasing updates by text.
 
-- [ ] How to track solar permits without spreadsheets | track solar permits | One board where every permit has a status, an owner and a due date.
-- [ ] Interconnection tracking for solar installers | solar interconnection tracking | Utility applications stall quietly unless someone is watching them.
-- [ ] Permission to operate (PTO): keeping homeowners informed | solar pto update | Most anxiety after install comes from silence, not the wait itself.
-- [ ] UK DNO applications: a tracker for G98 and G99 | g99 application tracking | Know which jobs need DNO approval and where each application stands.
-- [ ] Building a permit and interconnection dashboard | solar permit dashboard | See every stuck job in one view instead of chasing updates by text.
-- [ ] Alerts for permits that sit too long | permit delay alerts | Let the system flag a permit after a set number of days with no change.
-- [ ] Inspection scheduling for solar and battery jobs | solar inspection scheduling | Book, confirm and track inspections so jobs don't wait on paperwork.
+## Follow-up
 
-## Funding milestones and getting paid
+- [ ] Quote follow-up: what to send when they go quiet | quote follow-up | Silence usually means confusion or comparison, not a firm no.
+- [ ] A 14-day sales follow-up sequence you can copy | sales follow-up sequence | A simple mix of texts, emails and calls that gives a reason each time.
+- [ ] How to follow up without being pushy | follow up without being pushy | Bring something useful, never just "checking in".
+- [ ] How to reactivate old leads already in your CRM | reactivate old leads | You already paid for them, and circumstances change.
+- [ ] The breakup text: how to close the loop politely | breakup text | Making it easy to say no often gets an honest answer.
+- [ ] When to stop following up with a lead | when to stop following up | A clear end point keeps the pipeline honest.
+- [ ] Text or email follow-up: which should you use when? | email follow-up | Match the channel to the question, and ask permission first.
+- [ ] How to follow up after a sales call the same day | follow up after a sales call | Send the summary, the next step and the date while it is fresh.
+- [ ] How to reply to "we're getting other quotes" | getting other quotes | Help them compare fairly instead of dropping your price.
+- [ ] How to handle no-show appointments without nagging | no-show appointments | One kind message and one new time, sent soon after.
+- [ ] Asking for customer reviews at the right moment | customer reviews | Trigger the request from the job stage so nobody forgets.
+- [ ] Solar proposal follow-up: keep deals moving | solar proposal follow-up | (solar) What to send between the site survey and the signature.
 
-- [ ] Tracking solar loan funding milestones | solar loan funding milestones | Know which milestone is due on every job and what it is waiting on.
-- [ ] Why solar companies wait so long to get paid | solar installer cash flow | Installed jobs waiting on paperwork are money you have earned but not collected.
-- [ ] A weekly funding review meeting in 20 minutes | solar funding review | One view, one meeting and a clear owner for every stuck payment.
-- [ ] Final payment collection after install | solar final payment collection | Make the last payment as easy and as tracked as the first.
-- [ ] Keeping sales informed about funding status | solar sales funding visibility | Reps who can see funding status answer homeowners without asking the office.
-- [ ] Deposits and staged payments for battery and EV jobs | battery installer payment terms | Clear stages protect cash flow on smaller jobs too.
-- [ ] Reconciling funding tools with your CRM | solar funding software crm | When funding lives in another tool, connect the status rather than retyping it.
+## Revenue operations
 
-## Sales team accountability and dashboards
-
-- [ ] The five numbers a solar sales manager should check every Monday | solar sales kpis | A short list beats a dashboard nobody opens.
-- [ ] Building a solar sales dashboard reps will use | solar sales dashboard | Show reps their own pipeline first, then the team view.
-- [ ] Pipeline stages that match how solar is actually sold | solar sales pipeline stages | Stages should mirror real steps, from first contact to PTO.
-- [ ] Holding solar reps accountable without micromanaging | solar sales accountability | Clear stages and activity targets replace constant check-ins.
-- [ ] Spotting deals that stall between signed and installed | stalled solar deals | Time in stage tells you which jobs need attention today.
-- [ ] Commission tracking for solar sales teams | solar sales commission tracking | Reps trust a commission they can see being calculated.
-- [ ] Forecasting installs from your pipeline | solar install forecasting | Use stage and funding status to plan crews weeks ahead.
-
-## monday.com and GoHighLevel how-tos for solar teams
-
-- [ ] Setting up a solar CRM in monday.com | monday.com solar crm | The boards, columns and automations a small solar team needs first.
-- [ ] GoHighLevel for solar installers: what to set up first | gohighlevel for solar | Start with lead capture, instant replies and booking, not everything at once.
-- [ ] monday.com automations every solar company should use | monday.com automations for solar | A short list of automations that remove the most manual updates.
-- [ ] Connecting GoHighLevel and monday.com for solar teams | gohighlevel monday.com integration | Front office in one, back office in the other, with no retyping.
-- [ ] A monday.com dashboard for solar owners | monday.com dashboard for solar | Pipeline, installs in progress and payments due on one screen.
-- [ ] Using monday.com forms for site survey requests | monday.com forms solar | Turn web enquiries into board items with all the details attached.
-- [ ] GoHighLevel workflows for solar appointment reminders | gohighlevel appointment reminders | Cut no-shows with reminders that send themselves.
-- [ ] Should a solar company switch CRMs? | switch solar crm | Often the fix is setting up the current tool properly, not moving.
-
-## Reviews and referrals
-
-- [ ] How to ask for reviews after a solar install | solar installer reviews | Ask at the right moment, with one link, and make it easy.
-- [ ] When to ask for a solar referral | solar referral timing | PTO day and the first good bill are natural moments to ask.
-- [ ] Building a referral programme for a solar company | solar referral program | Simple rewards, clear tracking and a thank-you that arrives on time.
-- [ ] Responding to negative reviews as a solar installer | solar negative review response | A calm, public reply can build more trust than a perfect score.
-- [ ] Turning finished installs into new leads | solar installer word of mouth | Yard signs, neighbour letters and follow-ups that stay tracked in the CRM.
-- [ ] Automating review requests in GoHighLevel | gohighlevel review requests | Trigger the request from the job stage so nobody forgets.
-- [ ] Battery and EV upsells to past solar customers | solar customer upsell | Your installed base is your warmest list for batteries and chargers.
+- [ ] Revenue operations for small business, in plain words | revenue operations for small business | One connected path from first click to paid, with someone responsible for it.
+- [ ] Find your revenue leaks: a one-hour check | revenue leaks | Walk one real lead through your process and write down every wait.
+- [ ] Sales pipeline review: run it in 20 minutes | sales pipeline review | Talk about stuck deals and next steps, not every deal.
+- [ ] Sales KPIs to check every Monday | sales KPIs | A short list beats a dashboard nobody opens.
+- [ ] How to build a sales dashboard people will use | sales dashboard | Show each person their own work first, then the team view.
+- [ ] Sales to operations handoff: a simple checklist | sales to operations handoff | Nothing should be asked twice after the customer signs.
+- [ ] Cost per booked call: the number ads reports miss | cost per booked call | A cheap lead that never books is not cheap.
+- [ ] How to find stalled deals before they die | stalled deals | Time in stage shows which deals need attention today.
+- [ ] Sales forecasting for a small team, kept simple | sales forecasting | Use stages and dates you trust before adding any maths.
+- [ ] Who owns the lead? Clear roles from click to close | who owns the lead | If everyone can see it and nobody owns it, it waits.
+- [ ] Before you spend more on ads, check these five things | spend more on ads | More leads into a leaking process only makes the leak bigger.
+- [ ] Solar cash flow: tracking funding milestones | solar cash flow | (solar) Know which payment is due on every job and what it is waiting on.
