@@ -133,7 +133,7 @@ If you later want an instant 99+ Lighthouse performance score:
 
 ## Blog
 
-Posts are Markdown files in `content/posts/YYYY-MM-DD-slug.md`. To publish, add one file and push. Vercel runs `node scripts/build-blog.js` on every deploy (see `vercel.json`), which builds:
+Posts are Markdown files in `content/blog/YYYY-MM-DD-slug.mdx` (or `.md`). To publish, add one file and push. Vercel runs `node scripts/build-blog.js` on every deploy (see `vercel.json`), which builds:
 
 - `blog/<slug>.html` and `blog/index.html`
 - `blog/rss.xml`
@@ -142,5 +142,7 @@ Posts are Markdown files in `content/posts/YYYY-MM-DD-slug.md`. To publish, add 
 
 Run the same command locally before committing, and commit the generated files too, so the site still works if the build step is skipped. The script has no dependencies.
 
+- Post format: `content/blog/README.md`. Posts with `draft: true` or a future date are left out.
+- `/content/*` redirects to `/blog` on the live site, so drafts can't be opened by link.
 - Writing rules: `content/BLOG-RULES.md`. The build checks the rules it can and stops on errors.
 - Topic backlog: `content/blog-topics.md`. Mark a topic `[x]` when its post is published.

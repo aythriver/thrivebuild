@@ -15,3 +15,10 @@
   from = "/case-studies/ne-tiny-homes"
   to = "/case-studies/modular-homes-manufacturer"
   status = 301
+
+# Raw posts and drafts are not public pages
+[[redirects]]
+  from = "/content/*"
+  to = "/blog"
+  status = 302
+  force = true

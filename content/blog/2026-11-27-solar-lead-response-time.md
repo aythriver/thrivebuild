@@ -1,12 +1,12 @@
 ---
 title: "Solar lead response time: how fast should you reply?"
-description: Solar lead response time decides who gets the first real conversation. Here is how to set a target, cover evenings and track it in your CRM.
-date: 2026-11-27
-slug: solar-lead-response-time
-tags: [Speed to lead, Lead follow-up]
-author: Sam Adebayo
-reading_time: 5 min read
-search_phrase: solar lead response time
+description: "Solar lead response time decides who gets the first real conversation. Here is how to set a target, cover evenings and track it in your CRM."
+date: "2026-11-27"
+slug: "solar-lead-response-time"
+keywords: ["solar lead response time", "speed to lead", "lead follow-up"]
+category: "Lead response"
+readingTime: 5
+draft: false
 ---
 
 Your solar lead response time is the gap between a homeowner asking about solar, a battery or a charger, and a real person from your company replying in a useful way. It sounds like a small operational detail. In practice it decides which installer gets the first proper conversation, and the first proper conversation shapes everything that follows: the site survey, the proposal and, often, the signature.

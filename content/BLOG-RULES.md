@@ -4,7 +4,7 @@ Every post must follow these rules, whether a person or an AI writes it. The bui
 
 ## Who you are writing for
 
-The owner of a solar or home energy company in the US or UK (solar, battery storage, EV chargers). They are busy, they run a team of roughly 5 to 30 people, and they read on their phone between jobs.
+The owner of a small or mid-size business that runs on leads, especially one running paid ads, in the US, UK or another English-speaking market. They are busy and they read on their phone.
 
 ## Length and style
 
@@ -24,17 +24,19 @@ The owner of a solar or home energy company in the US or UK (solar, battery stor
 
 ## Positioning
 
-- Write only about solar and home energy companies.
-- Never position Thrivebuild for roofing, remodeling or kitchens. **[checked: "roofing", "roofer", "remodel", "kitchen"]**. Mentioning a roof as part of a solar site survey is fine.
+- Write about getting from the ad click to the closed deal: answering leads, CRM, automation, follow-up and keeping sales and operations in step.
+- Examples from one industry are fine. Keep the advice useful to other businesses that run on leads.
+- Never mention "pay after it works", free trials or discounts.
 
 ## SEO
 
-- Pick **one** search phrase per post (from `content/blog-topics.md`).
-- Put it in the title, the first paragraph and the meta description. Set it as `search_phrase` in the front matter so the build can check it. **[checked, warning]**
+- Pick **one** search phrase per post (`content/blog-topics.md` has ideas).
+- Put it in the title, the first paragraph and the meta description. Set it as the first item in `keywords` so the build can check it. **[checked, warning]**
 - The H1 is the title, so it carries the phrase automatically.
 - Add at least 2 internal links to `/pricing`, `/case-studies` or another post (`/blog/<slug>`). **[checked, warning]** Every internal link must point to a page that exists. **[checked]**
 - Add 1 to 2 links to authoritative outside sources. **[checked, warning]**
-- Keep the meta description to 155 characters or fewer. **[checked]**
+- Keep the title under 60 characters and the meta description between 140 and 160. **[checked, warning]**
+- Give every image alt text. **[checked]**
 
 ## Ending
 
@@ -42,33 +44,11 @@ The owner of a solar or home energy company in the US or UK (solar, battery stor
 
 ## File format
 
-Save the post as `content/posts/YYYY-MM-DD-slug.md`. The date and slug must match the file name. **[checked]**
-
-```markdown
----
-title: How fast should a solar company respond to a new lead?
-description: Up to 155 characters, including the search phrase.
-date: 2026-11-27
-slug: solar-lead-response-time
-tags: [Speed to lead, Lead follow-up]
-author: Sam Adebayo
-reading_time: 6 min read
-search_phrase: solar lead response time
----
-
-First paragraph, with the search phrase in it...
-
-## A section heading
-```
-
-- `author` is always `Sam Adebayo`. **[checked]**
-- `reading_time` is roughly words divided by 230, rounded (for example, "6 min read"). The build prints the word-count estimate so you can check it.
-- `search_phrase` is optional for the build, but required by these rules.
-- Optional: `updated: YYYY-MM-DD` if you edit a post later.
+See `content/blog/README.md`. Save the post as `content/blog/YYYY-MM-DD-slug.mdx`. The author is always Sam Adebayo and is added by the template.
 
 ## Publishing
 
 1. Write the post following the rules above.
 2. Run `node scripts/build-blog.js` and fix any errors or warnings.
-3. Mark the topic `[x]` in `content/blog-topics.md`.
-4. Commit the `.md` file and the generated files (`blog/`, `sitemap.xml`, `index.html`). Vercel also runs the build on every deploy, so a new `.md` file on its own is enough to publish.
+3. If the topic came from `content/blog-topics.md`, mark it `[x]`.
+4. Commit the post and the generated files (`blog/`, `sitemap.xml`, `index.html`). Vercel also runs the build on every deploy, so a new post file on its own is enough to publish.
