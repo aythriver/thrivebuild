@@ -64,6 +64,6 @@
 
   <!-- Footer Banner -->
   <rect x="36" y="336" width="528" height="74" rx="8" fill="#0B1B33" stroke="#00C2A8" stroke-width="1.5"/>
-  <text x="60" y="365" font-family="Inter, sans-serif" font-size="13" fill="#00C2A8" font-weight="700">RESULT: OWNERS RECLAIM 14+ HOURS A WEEK</text>
-  <text x="60" y="388" font-family="Inter, sans-serif" font-size="12" fill="#DCE3EB">One clean screen replaces five text threads, whiteboard scrawls, and lost emails.</text>
+  <text x="60" y="365" font-family="Inter, sans-serif" font-size="13" fill="#00C2A8" font-weight="700">WHAT IT SHOWS</text>
+  <text x="60" y="388" font-family="Inter, sans-serif" font-size="12" fill="#DCE3EB">Pipeline, project stages and job status on one screen.</text>
 </svg>
