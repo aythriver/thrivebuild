@@ -301,15 +301,86 @@ function initMetaPixelEvents() {
 }
 
 // ==========================================================================
-// 9. LEAD FORMS (FormSubmit AJAX)
-// Shared handler: honeypot check, button state, JSON post to FormSubmit,
-// success/error panels, and Meta Pixel Lead on success. Used by the homepage
-// intake form and the Solar page money check form.
+// 9. LEAD FORMS
+// Posts to our own /api/contact, which checks for spam and then emails the lead
+// through FormSubmit. Handles the button state, the success and error panels, and
+// the Meta Pixel Lead on success. Used by the homepage intake form and the Solar
+// page money check form.
 // ==========================================================================
-const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/767b7119365982ec0d15aab06df33e14";
+const CONTACT_ENDPOINT = "/api/contact";
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-function initLeadForm({ form, successPanel, errorPanel, submitBtn, buildPayload, onReset }) {
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Loads Cloudflare Turnstile as the visitor gets close to the form. It stays
+// invisible unless Cloudflare needs the visitor to tick a box.
+// getToken() gives "" if Turnstile is off or blocked, and the server decides.
+function initTurnstile(form) {
+  const slot = form.querySelector("[data-turnstile]");
+  let token = "";
+  let widget = null;
+  let loading = null;
+
+  const load = async () => {
+    const res = await fetch(CONTACT_ENDPOINT);
+    const { turnstileSiteKey } = await res.json();
+    if (!turnstileSiteKey || !slot) return;
+    if (!window.turnstile) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = TURNSTILE_SRC;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => { script.remove(); reject(new Error("Turnstile blocked")); };
+        document.head.appendChild(script);
+      });
+    }
+    widget = window.turnstile.render(slot, {
+      sitekey: turnstileSiteKey,
+      appearance: "interaction-only",
+      size: "flexible",
+      theme: "light",
+      callback: (value) => { token = value; },
+      "expired-callback": () => { token = ""; },
+      "error-callback": () => { token = ""; return true; }
+    });
+  };
+  const start = () => {
+    if (!loading) loading = load().catch(() => { loading = null; });
+    return loading;
+  };
+
+  form.addEventListener("focusin", start, { once: true });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); start(); }
+    }, { rootMargin: "600px" });
+    observer.observe(form);
+  }
+
+  return {
+    async getToken() {
+      await Promise.race([start(), wait(8000)]);
+      for (let i = 0; i < 40 && widget !== null && !token; i++) await wait(250);
+      return token;
+    },
+    // A token works once, so get a fresh one after it is used. Without a token the
+    // visitor may still be ticking the box, so leave the check alone.
+    reset() {
+      if (!token) return;
+      token = "";
+      if (widget !== null && window.turnstile) window.turnstile.reset(widget);
+    }
+  };
+}
+
+function initLeadForm({ form, formName, successPanel, errorPanel, submitBtn, buildPayload, onReset }) {
   if (!form) return;
+
+  const loadedAt = Date.now();
+  const turnstile = initTurnstile(form);
+  const errorText = errorPanel ? errorPanel.querySelector("p") : null;
+  const defaultError = errorText ? errorText.innerHTML : "";
 
   const showSuccess = () => {
     form.reset();
@@ -322,23 +393,19 @@ function initLeadForm({ form, successPanel, errorPanel, submitBtn, buildPayload,
     }
   };
 
+  let sending = false;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (sending) return;
+    sending = true;
 
     // Reset error state
     if (errorPanel) errorPanel.classList.add("hidden");
 
-    // FormSubmit honeypot spam trap
-    const honeyInput = form.querySelector('input[name="_honey"]');
-    const honeyValue = honeyInput ? honeyInput.value.trim() : "";
-    if (honeyValue) {
-      // Spam detected: silently simulate success without submitting
-      showSuccess();
-      return;
-    }
-
     const originalBtnText = submitBtn ? submitBtn.textContent : "";
     const restoreButton = () => {
+      sending = false;
+      clearTimeout(slowNote);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = originalBtnText;
@@ -348,52 +415,64 @@ function initLeadForm({ form, successPanel, errorPanel, submitBtn, buildPayload,
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
     }
+    // The email service is sometimes slow, so say it is still working
+    const slowNote = setTimeout(() => {
+      if (submitBtn) submitBtn.textContent = "Still sending, please keep this page open...";
+    }, 8000);
 
-    const showError = () => {
+    // message: what the visitor can fix. Without one, the panel's own text shows.
+    const showError = (message) => {
       restoreButton();
+      turnstile.reset();
       if (successPanel) successPanel.classList.add("hidden");
+      if (errorText) {
+        errorText.innerHTML = defaultError;
+        const emailLink = errorText.querySelector("a");
+        if (message) {
+          // Keep the email address clickable inside the new message
+          const [before, ...after] = message.split(emailLink ? emailLink.textContent : "\n");
+          errorText.replaceChildren(before, ...(after.length ? [emailLink, after.join("")] : []));
+        }
+      }
       if (errorPanel) {
         errorPanel.classList.remove("hidden");
         errorPanel.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     };
 
-    const payload = {
-      "_honey": honeyValue,
-      "_cc": "aythriver@gmail.com",
-      "_template": "table",
-      "_captcha": "false",
-      ...buildPayload(),
-      "Page URL": window.location.href
-    };
-
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const elapsed = Date.now() - loadedAt;
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          form: formName,
+          fields: buildPayload(),
+          page: window.location.href,
+          _honey: form.querySelector('input[name="_honey"]')?.value || "",
+          _elapsed: elapsed,
+          _turnstile: await turnstile.getToken()
+        })
       });
+      const data = await res.json().catch(() => ({}));
 
-      if (res.status === 200) {
-        const data = await res.json().catch(() => ({}));
-        if (data && (data.success === true || data.success === "true")) {
-          restoreButton();
-          showSuccess();
+      if (res.ok && data.success === true) {
+        restoreButton();
+        showSuccess();
 
-          // Fire Meta Pixel Lead event ONLY after a successful response
-          if (typeof window.fbq === "function") {
-            window.fbq("track", "Lead");
-          }
-          return;
+        // Fire Meta Pixel Lead event ONLY after a successful response
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Lead");
         }
+        return;
       }
 
-      showError();
+      showError(res.status === 422 ? data.message : "");
     } catch (err) {
-      showError();
+      showError("");
     }
   });
 }
@@ -429,6 +508,7 @@ function initIntakeForm() {
 
   initLeadForm({
     form,
+    formName: "intake",
     successPanel: document.getElementById("intake-success"),
     errorPanel: document.getElementById("intake-error"),
     submitBtn: document.getElementById("intake-submit-btn"),
@@ -440,8 +520,6 @@ function initIntakeForm() {
       }
     },
     buildPayload: () => {
-      const emailVal = fieldValue("intake-email");
-      const companyVal = fieldValue("intake-company");
       const rawSoftware = softwareSelect ? softwareSelect.value : "";
       const otherSoftware = softwareOtherInput ? softwareOtherInput.value.trim() : "";
       const softwareVal = (rawSoftware === "Other" && otherSoftware)
@@ -449,11 +527,9 @@ function initIntakeForm() {
         : (rawSoftware === "Other" ? "Other" : rawSoftware);
 
       return {
-        "_subject": `New Thrivebuild lead: ${companyVal} (${softwareVal})`,
-        "_replyto": emailVal,
         "Name": fieldValue("intake-name"),
-        "Email": emailVal,
-        "Company": companyVal,
+        "Email": fieldValue("intake-email"),
+        "Company": fieldValue("intake-company"),
         "Website": fieldValue("intake-website"),
         "City and state": fieldValue("intake-location"),
         "Team size": document.getElementById("intake-team-size")?.value || "",
@@ -474,16 +550,14 @@ function initMoneyCheckForm() {
 
   initLeadForm({
     form,
+    formName: "money-check",
     successPanel: document.getElementById("money-check-success"),
     errorPanel: document.getElementById("money-check-error"),
     submitBtn: document.getElementById("money-check-submit-btn"),
     buildPayload: () => {
-      const emailVal = fieldValue("money-check-email");
       return {
-        "_subject": form.querySelector('input[name="_subject"]')?.value || "Money check request",
-        "_replyto": emailVal,
         "First name": fieldValue("money-check-name"),
-        "Email": emailVal,
+        "Email": fieldValue("money-check-email"),
         "Company": fieldValue("money-check-company")
       };
     }
