@@ -6,7 +6,16 @@
     <description>Practical guides for businesses that run on leads.</description>
     <language>en</language>
     <atom:link href="https://thrivebuild.co/blog/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>CRM pipeline stages that match how you really sell</title>
+      <link>https://thrivebuild.co/blog/crm-pipeline-stages</link>
+      <guid isPermaLink="true">https://thrivebuild.co/blog/crm-pipeline-stages</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate>
+      <description>CRM pipeline stages should move when the buyer acts, not when a rep feels hopeful. How to define, name and set up stages your whole team will trust.</description>
+      <author>sam@thrivebuild.co (Sam Adebayo)</author>
+      <category>CRM</category>
+    </item>
     <item>
       <title>Solar lead response time: how fast should you reply?</title>
       <link>https://thrivebuild.co/blog/solar-lead-response-time</link>
