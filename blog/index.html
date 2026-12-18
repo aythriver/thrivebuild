@@ -66,6 +66,19 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "headline": "CRM pipeline stages that match how you really sell",
+          "url": "https://thrivebuild.co/blog/crm-pipeline-stages",
+          "datePublished": "2026-12-18",
+          "author": {
+            "@type": "Person",
+            "@id": "https://thrivebuild.co/about#sam",
+            "name": "Sam Adebayo",
+            "jobTitle": "Revenue Systems Architect",
+            "url": "https://thrivebuild.co/about"
+          }
+        },
+        {
+          "@type": "BlogPosting",
           "headline": "Solar lead response time: how fast should you reply?",
           "url": "https://thrivebuild.co/blog/solar-lead-response-time",
           "datePublished": "2026-11-27",
@@ -179,6 +192,22 @@
 
     <section class="py-12 md:py-16 bg-surface" aria-label="All posts">
       <div class="max-w-3xl mx-auto px-5 sm:px-8">
+        <div id="blog-filter" class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter posts by category" hidden>
+          <button type="button" data-category="" aria-pressed="true" class="px-4 py-2 rounded-full border border-line text-sm font-semibold text-body hover:border-brand-deep hover:text-brand-deep transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white">All</button>
+          <button type="button" data-category="Lead response" aria-pressed="false" class="px-4 py-2 rounded-full border border-line text-sm font-semibold text-body hover:border-brand-deep hover:text-brand-deep transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white">Lead response</button>
+          <button type="button" data-category="CRM" aria-pressed="false" class="px-4 py-2 rounded-full border border-line text-sm font-semibold text-body hover:border-brand-deep hover:text-brand-deep transition-colors aria-pressed:bg-ink aria-pressed:border-ink aria-pressed:text-white">CRM</button>
+        </div>
+        <p id="blog-filter-status" class="sr-only" role="status"></p>
+          <article data-category="CRM" class="py-8 first:pt-0 border-b border-line last:border-0">
+            <p class="text-sm text-body mb-2"><time datetime="2026-12-18">18 December 2026</time> · 6 min read</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight leading-snug mb-3">
+              <a href="/blog/crm-pipeline-stages" class="hover:text-brand-deep transition-colors">CRM pipeline stages that match how you really sell</a>
+            </h2>
+            <p class="text-base text-body leading-relaxed mb-4">CRM pipeline stages should move when the buyer acts, not when a rep feels hopeful. How to define, name and set up stages your whole team will trust.</p>
+            <div class="flex flex-wrap items-center gap-2"><span class="inline-flex px-2.5 py-1 rounded-full bg-ice border border-brand/40 text-brand-deep text-[11px] font-semibold tracking-wide uppercase">CRM</span>
+              <a href="/blog/crm-pipeline-stages" class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep hover:text-ink">Read post <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
           <article data-category="Lead response" class="py-8 first:pt-0 border-b border-line last:border-0">
             <p class="text-sm text-body mb-2"><time datetime="2026-11-27">27 November 2026</time> · 5 min read</p>
             <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight leading-snug mb-3">
@@ -191,6 +220,22 @@
           </article>
       </div>
     </section>
+    <script>
+      (function () {
+        var bar = document.getElementById("blog-filter");
+        var posts = [].slice.call(document.querySelectorAll("article[data-category]"));
+        bar.hidden = false;
+        bar.addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          if (!btn) return;
+          var pick = btn.dataset.category;
+          var count = 0;
+          [].forEach.call(bar.children, function (b) { b.setAttribute("aria-pressed", b === btn); });
+          posts.forEach(function (p) { p.hidden = !!pick && p.dataset.category !== pick; if (!p.hidden) count++; });
+          document.getElementById("blog-filter-status").textContent = count + (count === 1 ? " post shown" : " posts shown");
+        });
+      })();
+    </script>
     <!-- ==========================================================================
          9. FINAL CTA SECTION (#book)
          Official Calendly inline widget, min-height 700px, fallback links
