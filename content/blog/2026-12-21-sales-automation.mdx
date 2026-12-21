@@ -1,0 +1,124 @@
+---
+title: "Sales automation: what to automate first"
+description: "Sales automation works best when it starts with the step your team forgets most. How to find that step, automate it simply and test it this week."
+date: "2026-12-21"
+slug: "sales-automation"
+keywords: ["sales automation", "what to automate first", "CRM automation"]
+category: "Automation"
+readingTime: 6
+draft: false
+---
+
+Most sales automation projects start in the wrong place. Someone sees an impressive demo, builds something clever, and three weeks later leads are still waiting for a call back because nobody automated the boring part.
+
+My rule is simpler: automate the step your team forgets most often. Not the most impressive one, and not the one that is easiest to show off. This post shows how to find that step, how to build a small automation around it, and how to check it works before you add another.
+
+## Why the forgotten step comes first
+
+Think about where a sale usually slips. It is rarely the big moments. People remember the demo, the site visit and the pricing call, because those are in the diary.
+
+The gaps are in between. A quote goes out and nobody sets a date to chase it. A call ends well and the summary never gets sent. A lead asks for a call next month, and next month nobody remembers.
+
+This isn't laziness. It is how memory works when people are busy. In a [2004 study in Applied Cognitive Psychology](https://profiles.wustl.edu/en/publications/delaying-execution-of-intentions-overcoming-the-costs-of-interrup/), short interruptions made people noticeably worse at remembering something they had planned to do. A simple external reminder made up for it.
+
+That was a lab experiment, not a sales team. But anyone who has tried to send a follow-up between two ringing phones will recognise it.
+
+So the first job of automation is not to sell for you. It is to remember for you.
+
+## Find your most forgotten step
+
+You don't need software for this part. You need about an hour and your last 20 leads.
+
+1. **Pick 20 recent leads.** Take them in order, including the ones that went nowhere. Don't choose the tidy ones.
+2. **Write down what should have happened.** First reply, call booked, reminder sent, quote sent, quote chased, outcome recorded.
+3. **Tick what actually happened.** Use the CRM, the inbox and the call log. No record counts as missed.
+4. **Add up the gaps.** One step will usually stand out.
+
+Then ask the people who sell one question: "What do you worry you've forgotten when you finish for the day?" Compare their answer with your tick list.
+
+If your stages are too vague to tell what should have happened, fix those first. Our guide to [CRM pipeline stages](/blog/crm-pipeline-stages) explains how to tie each one to something the buyer does.
+
+## Check it is worth automating
+
+A forgotten step is a good candidate, but not every one should be handed to a machine. Run it through three questions.
+
+- **Does it happen often?** A step that comes up every day pays back the setup time. One that comes up twice a year can stay on a checklist.
+- **Is it the same every time?** If you can write the rule in one sentence, a tool can follow it. "Two days after a quote is sent, remind the owner to call" is a rule. "Follow up when it feels right" is not.
+- **Does it cost you when it's missed?** A quote nobody chased can be a lost job.
+
+Three yes answers means you have your first automation. If the step needs judgement, such as a pricing talk or a complaint, keep a person on it and let the system remind them.
+
+## Good first automations, by what gets forgotten
+
+Here is how common gaps translate into simple automations. Pick one row, not the whole table.
+
+| What gets forgotten | What starts it | What the system does |
+|---|---|---|
+| Replying to new enquiries | A form is submitted | Sends a short text and assigns an owner |
+| Chasing quotes | A deal moves to "Quote sent" | Creates a call task for two days later |
+| Reminding people about calls | A call is booked | Sends a reminder the day before |
+| Calling back "not yet" leads | Someone sets a call back date | Alerts the owner that morning |
+| Starting the job after signing | A deal moves to "Won" | Creates the handover task |
+
+Notice that most of these don't send the customer anything. They tell a person on your team what to do and when. That makes them safe to build first, because a mistake costs you an odd notification, not an awkward message to a buyer.
+
+If your biggest gap is the first row, start there. Our post on [how fast to reply to new leads](/blog/solar-lead-response-time) uses solar as the example, but the steps apply to any business that runs on enquiries.
+
+## Build it small
+
+Every automation has the same three parts:
+
+1. **A trigger.** The event that starts it, such as a stage change, a form or a date.
+2. **An action.** The one thing it does.
+3. **A stop.** What ends it, so it doesn't keep going after the buyer has replied or signed.
+
+People forget the third one. It is why buyers get a "just following up" message an hour after they have said yes.
+
+### In monday.com
+
+Take quote chasing. Add a "Follow up on" date column to your deals board. Then build two automations: one that sets the date when the deal moves to "Quote sent", and one that notifies the owner when that date arrives.
+
+Add a condition so the reminder only goes out while the deal is still at "Quote sent". That is your stop.
+
+### In GoHighLevel
+
+Build a workflow that starts when a deal moves to "Quote sent". Add a wait step, then create a task for the owner.
+
+If the workflow also messages the buyer, turn on Stop on Response in the workflow settings, so a reply takes that contact out of the sequence. You can also set a time window, so nobody gets a text late at night.
+
+### In Make.com
+
+Use Make.com when the forgotten step sits between two tools. For example, a form lives in one place and your CRM in another, and someone copies the details across by hand. If your CRM can already do the whole job, let it. Fewer moving parts means fewer things to break.
+
+## Before you message buyers automatically
+
+Internal reminders are simple. Messages to customers come with rules, and they vary by country.
+
+In the UK, for example, the Information Commissioner's Office says you [must not send marketing emails or texts to individuals without specific consent](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/), with a limited exception for your own previous customers. Other countries have their own rules on automated texts, so check what applies where your buyers live.
+
+Whatever the law says, a sensible habit is to ask permission on the form, say who the message is from and make it easy to stop.
+
+## Test it for two weeks before adding another
+
+A new automation is a guess until you have watched it run.
+
+- **Test it on yourself first.** Create a fake lead with your own phone number and email, and take it through every step.
+- **Test the stop.** Reply to the message, or mark the deal as won, and make sure everything goes quiet.
+- **Give it an owner.** One named person checks it and knows how to switch it off.
+- **Repeat the 20-lead check.** After two weeks, tick off the same steps for your newest leads and see if the gap has closed.
+
+If it has, go back to your list and take the next most forgotten step. If it hasn't, find out why before you build anything else. Often the reminder is fine and the real problem is that nobody owns the task it creates.
+
+## What to do this week
+
+1. Check your last 20 leads and find the step that gets missed most.
+2. Write the rule for that step in one sentence.
+3. Decide the trigger, the action and the stop.
+4. Build it as an internal reminder first, and test it on yourself.
+5. Put a date in your diary, two weeks from now, to check the gap again.
+
+You can probably do this with the CRM you already pay for. If you'd like to see what a connected setup looks like once these pieces work together, our [case studies](/case-studies) walk through real ones.
+
+## Wrapping up
+
+The best first automation is usually a dull one. It remembers the call, the quote or the handover that slips when people are busy, and then it gets out of the way. Find the step your team forgets most, fix that one properly, and let the clever ideas wait their turn.
