@@ -6,7 +6,16 @@
     <description>Practical guides for businesses that run on leads.</description>
     <language>en</language>
     <atom:link href="https://thrivebuild.co/blog/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Quote follow-up: what to send when they go quiet</title>
+      <link>https://thrivebuild.co/blog/quote-follow-up</link>
+      <guid isPermaLink="true">https://thrivebuild.co/blog/quote-follow-up</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Quote follow-up works best when each message has a reason. What silence after a quote usually means, what to send and when, and how to track it in your CRM.</description>
+      <author>sam@thrivebuild.co (Sam Adebayo)</author>
+      <category>Follow-up</category>
+    </item>
     <item>
       <title>Sales automation: what to automate first</title>
       <link>https://thrivebuild.co/blog/sales-automation</link>
