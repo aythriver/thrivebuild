@@ -60,7 +60,7 @@ Follow `content/BLOG-RULES.md` for every post and `content/blog/README.md` for t
 
 ## Follow-up
 
-- [ ] Quote follow-up: what to send when they go quiet | quote follow-up | Silence usually means confusion or comparison, not a firm no.
+- [x] Quote follow-up: what to send when they go quiet | quote follow-up | Silence usually means confusion or comparison, not a firm no.
 - [ ] A 14-day sales follow-up sequence you can copy | sales follow-up sequence | A simple mix of texts, emails and calls that gives a reason each time.
 - [ ] How to follow up without being pushy | follow up without being pushy | Bring something useful, never just "checking in".
 - [ ] How to reactivate old leads already in your CRM | reactivate old leads | You already paid for them, and circumstances change.
