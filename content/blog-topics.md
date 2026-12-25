@@ -75,7 +75,7 @@ Follow `content/BLOG-RULES.md` for every post and `content/blog/README.md` for t
 
 ## Revenue operations
 
-- [ ] Revenue operations for small business, in plain words | revenue operations for small business | One connected path from first click to paid, with someone responsible for it.
+- [x] Revenue operations for small business, in plain words | revenue operations for small business | One connected path from first click to paid, with someone responsible for it.
 - [ ] Find your revenue leaks: a one-hour check | revenue leaks | Walk one real lead through your process and write down every wait.
 - [ ] Sales pipeline review: run it in 20 minutes | sales pipeline review | Talk about stuck deals and next steps, not every deal.
 - [ ] Sales KPIs to check every Monday | sales KPIs | A short list beats a dashboard nobody opens.
