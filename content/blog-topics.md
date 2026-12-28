@@ -16,7 +16,7 @@ Follow `content/BLOG-RULES.md` for every post and `content/blog/README.md` for t
 ## Lead response
 
 - [x] Solar lead response time: how fast should you reply? | solar lead response time | (solar) The first useful reply sets the terms of the whole sale.
-- [ ] Why your Facebook ad leads go cold before you call | Facebook ad leads | They were scrolling, not searching, so interest fades quickly and the first reply has to remind them why they asked.
+- [x] Why your Facebook ad leads go cold before you call | Facebook ad leads | They were scrolling, not searching, so interest fades quickly and the first reply has to remind them why they asked.
 - [ ] Speed to lead: how to set a target your team can hit | speed to lead | One target for working hours, one for evenings, and a named owner for each.
 - [ ] Missed call text back: set it up in an afternoon | missed call text back | An unanswered call is someone about to ring the next company.
 - [ ] What to say in the first text message to a new lead | first text message to a new lead | Answer, ask one question and offer a time, without sounding like a robot.
