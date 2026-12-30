@@ -6,7 +6,16 @@
     <description>Practical guides for businesses that run on leads.</description>
     <language>en</language>
     <atom:link href="https://thrivebuild.co/blog/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Why your team won't use the CRM, and what to fix</title>
+      <link>https://thrivebuild.co/blog/team-wont-use-the-crm</link>
+      <guid isPermaLink="true">https://thrivebuild.co/blog/team-wont-use-the-crm</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <description>If your team won't use the CRM, the tool is rarely the problem. It asks too much and gives too little back. How to find the real cause and fix it this week.</description>
+      <author>sam@thrivebuild.co (Sam Adebayo)</author>
+      <category>CRM</category>
+    </item>
     <item>
       <title>Why your Facebook ad leads go cold before you call</title>
       <link>https://thrivebuild.co/blog/facebook-ad-leads-go-cold</link>

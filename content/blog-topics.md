@@ -31,7 +31,7 @@ Follow `content/BLOG-RULES.md` for every post and `content/blog/README.md` for t
 ## CRM
 
 - [x] CRM pipeline stages that match how you really sell | CRM pipeline stages | A stage should change when the buyer does something, not when a rep feels hopeful.
-- [ ] Why your team won't use the CRM, and what to fix | team won't use the CRM | It usually asks for too much and gives too little back.
+- [x] Why your team won't use the CRM, and what to fix | team won't use the CRM | It usually asks for too much and gives too little back.
 - [ ] CRM rebuild or new CRM? How to decide | CRM rebuild | Often the tool is fine and the setup is the problem.
 - [ ] monday.com CRM setup: what to build first | monday.com CRM setup | Start with one pipeline, clear owners and a next step on every deal.
 - [ ] GoHighLevel setup: what to turn on first | GoHighLevel setup | Lead capture, instant replies and booking before anything clever.
