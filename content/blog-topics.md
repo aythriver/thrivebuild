@@ -46,7 +46,7 @@ Follow `content/BLOG-RULES.md` for every post and `content/blog/README.md` for t
 ## Automation
 
 - [x] Sales automation: what to automate first | sales automation | Start with the step people forget most often, not the most impressive one.
-- [ ] What should you not automate in sales? | automate in sales | Pricing talks, complaints and anything that needs judgement stay with a person.
+- [x] What should you not automate in sales? | automate in sales | Pricing talks, complaints and anything that needs judgement stay with a person.
 - [ ] Make.com automation ideas for a small sales team | Make.com automation | A short list that removes retyping between forms, inbox and CRM.
 - [ ] Facebook lead ads to CRM: how the connection works | Facebook lead ads to CRM | What to map, what to test and what to do when it breaks.
 - [ ] Automated appointment reminders that cut no-shows | automated appointment reminders | Confirm, remind and give an easy way to move the time.
