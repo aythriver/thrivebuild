@@ -2,6 +2,10 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
+// Local settings such as the Turnstile keys (see .env.example)
+try { process.loadEnvFile(path.join(__dirname, '.env')); } catch (err) { /* no .env file */ }
+const contact = require('./api/contact');
+
 const PORT = process.env.PORT || 3000;
 
 const MIME = {
@@ -20,6 +24,8 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   let reqPath = decodeURI(req.url.split('?')[0]);
+  if (reqPath === '/api/contact') return contact(req, res);
+  if (/(^|[\\/])\./.test(reqPath)) { res.writeHead(404); return res.end('404 Not Found'); } // never serve .env or .git
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
   const filePath = path.join(__dirname, reqPath);
 

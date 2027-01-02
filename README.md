@@ -131,6 +131,29 @@ If you later want an instant 99+ Lighthouse performance score:
 2. In `index.html`, remove `<script src="https://cdn.tailwindcss.com"></script>` and `<script src="/assets/brand.js"></script>` (move its theme into a Tailwind config first).
 3. Update the stylesheet link to point to `<link rel="stylesheet" href="assets/dist.css">`.
 
+## Contact forms and spam protection
+
+Both forms post to `/api/contact` (`api/contact.js`), a Vercel function that checks the submission and then forwards it to FormSubmit, which emails sam@thrivebuild.co with a copy to aythriver@gmail.com. It runs on Vercel only, not on Netlify.
+
+A submission is stopped, with a message the visitor can act on, when:
+
+- the hidden trap field has a value
+- it arrives less than 3 seconds after the page loaded
+- the notes contain a link, or the name looks machine-made (for example "ThomasFum")
+- Cloudflare Turnstile says it is a bot
+
+Settings go in Vercel > Settings > Environment Variables, and in a local `.env` (copy `.env.example`):
+
+| Name | What it is |
+|---|---|
+| `TURNSTILE_SITE_KEY` | Turnstile site key |
+| `TURNSTILE_SECRET_KEY` | Turnstile secret key. Never commit it |
+| `FORMSUBMIT_ID` | Optional. A new FormSubmit address ID |
+
+Redeploy after changing them. Until both Turnstile keys are set, Turnstile is skipped and the other checks still run. Blocked and failed submissions are noted in the Vercel function logs, without personal details.
+
+For local testing, use Cloudflare's public test keys: https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+
 ## Blog
 
 Posts are Markdown files in `content/blog/YYYY-MM-DD-slug.mdx` (or `.md`). To publish, add one file and push. Vercel runs `node scripts/build-blog.js` on every deploy (see `vercel.json`), which builds:

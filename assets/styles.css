@@ -209,6 +209,9 @@ body.nav-open {
   .cs-marquee .cs-card { scroll-snap-align: start; }
 }
 
+/* Spam trap field: off-screen, not display:none, because many bots skip hidden fields */
+.form-extra { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
 /* Elements hidden with the hidden attribute stay hidden, even with a flex class */
 [hidden] { display: none !important; }
 

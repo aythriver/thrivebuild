@@ -2,6 +2,9 @@
   "buildCommand": "node scripts/build-blog.js",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "functions": {
+    "api/contact.js": { "maxDuration": 120 }
+  },
   "redirects": [
     {
       "source": "/case-studies/ne-tiny-homes",
